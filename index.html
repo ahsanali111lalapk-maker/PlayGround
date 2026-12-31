@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karachi Roads — Pakistan Driving</title>
+  <style>
+    :root { --lime:#cbed35; --ink:#172234; --cream:#f4eddd; --orange:#f68b35; }
+    * { box-sizing:border-box; }
+    body { margin:0; overflow:hidden; background:#8dc1cc; font-family:Arial,Helvetica,sans-serif; color:white; }
+    canvas { display:block; width:100vw; height:100vh; }
+    #hud { position:absolute; inset:0; pointer-events:none; }
+    #topbar { position:absolute; top:18px; left:22px; right:22px; display:flex; justify-content:space-between; align-items:flex-start; }
+    .brand { display:flex; align-items:center; gap:10px; text-shadow:0 2px 8px #0007; }
+    .mark { width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid white;box-shadow:0 4px 12px #0005; }
+    .brand b { display:block;font-size:15px;letter-spacing:1.4px }.brand small{display:block;margin-top:3px;font-size:11px;color:#e7f6df}.brand small em{color:var(--lime);font-style:normal}
+    .stats { display:flex;gap:8px }.stat{height:48px;min-width:92px;padding:8px 13px;border:1px solid #ffffff55;border-radius:12px;background:#172234bb;backdrop-filter:blur(8px);box-shadow:0 5px 15px #0004}.stat small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#bde2d3}.stat strong{display:block;font-size:18px;margin-top:2px}.stat strong span{color:var(--lime);font-size:11px}
+    #mission { position:absolute;left:22px;bottom:24px;width:310px;background:#172234d8;border:1px solid #ffffff45;border-radius:14px;padding:12px 15px;box-shadow:0 8px 20px #0005;backdrop-filter:blur(8px)}
+    #mission h3{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--lime)}
+    #mission p{margin:0;font-size:13px;font-weight:bold}.progress{height:5px;border-radius:5px;background:#ffffff25;margin-top:10px;overflow:hidden}.progress i{display:block;width:0%;height:100%;background:var(--lime);transition:.25s}
+    #speed { position:absolute;right:25px;bottom:23px;width:150px;text-align:right;text-shadow:0 3px 10px #000}.speed-num{font-size:58px;font-weight:900;line-height:.9}.speed-num small{font-size:15px;color:#d4dfdf}.gear{margin-top:7px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px}.gear b{color:var(--lime)}
+    #pause { position:absolute;right:22px;top:82px;width:42px;height:42px;border:1px solid #fff6;border-radius:50%;background:#172234bb;color:white;font-size:16px;pointer-events:auto;cursor:pointer }
+    #start { position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#0b1a2d55,#0b1a2d11);pointer-events:auto }
+    .panel{width:min(420px,calc(100vw - 40px));text-align:center;background:#172234e8;border:1px solid #ffffff55;border-radius:22px;padding:30px;box-shadow:0 20px 60px #0007;backdrop-filter:blur(12px)}
+    .panel .flag{font-size:38px}.panel h1{margin:8px 0 4px;font-size:34px}.panel p{color:#b9cbc9;font-size:14px;line-height:1.5}.panel button{border:0;border-radius:10px;background:var(--lime);color:var(--ink);font-weight:900;font-size:15px;padding:14px 28px;cursor:pointer;margin-top:8px}.keys{display:flex;justify-content:center;gap:7px;margin:16px 0 4px}.keys div{border:1px solid #ffffff35;border-radius:7px;padding:7px 9px;font-size:11px;color:#bcd0cc}.keys b{display:block;color:white;font-size:14px;margin-bottom:3px}
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <div class="brand"><div class="mark">PK</div><div><b>PAKISTAN</b><small><em>●</em> KARACHI NIGHT RUN</small></div></div>
+      <div class="stats"><div class="stat"><small>Distance</small><strong id="distance">0.0 <span>KM</span></strong></div><div class="stat"><small>Time</small><strong id="clock">06:45</strong></div></div>
+    </div>
+    <button id="pause">Ⅱ</button>
+    <div id="mission"><h3>Active route</h3><p id="missionText">Reach the checkpoint</p><div class="progress"><i id="progress"></i></div></div>
+    <div id="speed"><div class="speed-num"><span id="speedNum">0</span><small> KM/H</small></div><div class="gear">Gear <b id="gear">N</b> · SPORT</div></div>
+  </div>
+  <div id="start"><div class="panel"><div class="flag">🇵🇰</div><h1>Karachi Roads</h1><p>Pick up the city, dodge traffic and reach the lighthouse checkpoint.</p><div class="keys"><div><b>W / ↑</b>Accelerate</div><div><b>S / ↓</b>Brake</div><div><b>A D / ← →</b>Steer</div></div><button id="play">START ENGINE</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
